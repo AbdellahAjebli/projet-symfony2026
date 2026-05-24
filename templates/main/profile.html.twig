@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil - Our Store{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <img src="https://via.placeholder.com/150" class="rounded-circle mb-3" alt="Avatar">
+                    <h5>{{ user.fullName }}</h5>
+                    <p class="text-muted">{{ user.email }}</p>
+                    <hr>
+                    <div class="d-grid">
+                        <a href="{{ path('app_logout') }}" class="btn btn-outline-danger">Déconnexion</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- content -->
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Mes Informations</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Nom complet :</strong> {{ user.fullName }}</p>
+                    <p><strong>Email :</strong> {{ user.email }}</p>
+                    <p><strong>Rôles :</strong> 
+                        {% for role in user.roles %}
+                            <span class="badge bg-secondary">{{ role }}</span>
+                        {% endfor %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
